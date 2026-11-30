@@ -47,7 +47,7 @@ especificada.
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.0 <0.9.0;
+    pragma solidity >=0.4.0 <0.10.0;
 
     contract MappingExample {
         mapping(address => uint) public balances;
@@ -76,7 +76,7 @@ No afecta a ninguna funcionalidad del contrato ni al bytecode, sólo establece e
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.18;
+    pragma solidity >=0.8.18 <0.10.0;
 
     contract MappingExampleWithNames {
         mapping(address user => uint balance) public balances;
@@ -91,7 +91,7 @@ El siguiente ejemplo utiliza ``_allowances`` para registrar la cantidad que otra
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.22 <0.9.0;
+    pragma solidity >=0.4.22 <0.10.0;
 
     contract MappingExample {
 
@@ -148,7 +148,7 @@ y la función ``sum`` puede iterar sobre la suma de todos los valores.
     :force:
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.8;
+    pragma solidity >=0.8.8 <0.10.0;
 
     struct IndexValue { uint keyIndex; uint value; }
     struct KeyFlag { uint key; bool deleted; }

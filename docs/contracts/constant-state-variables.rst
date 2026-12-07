@@ -6,13 +6,27 @@
 Variables de estado constantes e inmutables
 *******************************************
 
+<<<<<<< HEAD
 Las variables de estado pueden ser declaradas como ``constant`` o ``ìmmutable``.
 En ambos casos, estas variables ya no podrán ser modificadas una vez se haya creado el contrato.
+=======
+State variables can be declared as ``constant`` or ``immutable``.
+In both cases, the variables cannot be modified after the contract has been constructed.
+For ``constant`` variables, the value has to be runtime constant, i.e. it must always
+evaluate to the same value, while for ``immutable``, it can still be
+assigned at construction time.
+>>>>>>> english/develop
 
 Las variables ``constant`` fijarán su valor ya directamente en el propio proceso de compilación,
 mientras que las variables ``immutable``, podrán hacerlo cuando el contrato sea construido.
 
+<<<<<<< HEAD
 También se pueden definir variables ``constant`` a nivel de archivo.
+=======
+Every occurrence of such a variable in the source is replaced by its underlying value
+and the compiler does not reserve a storage slot for it.
+It cannot be assigned a slot in transient storage using the ``transient`` keyword either.
+>>>>>>> english/develop
 
 El compilador no reservará un espacio de almacenamiento (storage slot) para estas variables.
 En su lugar, cada una de estas variables será reemplazada por su respectivo valor.
@@ -35,7 +49,7 @@ y :ref:`value types <value-types>`.
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.21;
+    pragma solidity >=0.8.21 <0.10.0;
 
     uint constant X = 32**22 + 8;
 
@@ -65,6 +79,7 @@ y :ref:`value types <value-types>`.
 Constantes
 ==========
 
+<<<<<<< HEAD
 En el caso de las variables ``constant``, el valor tiene que ser una constante en tiempo 
 de compilación, y tiene que ser asignado en cada lugar donde las variables sean 
 declaradas. Cualquier expresión que acceda al almacenamiento, información de la 
@@ -76,6 +91,18 @@ tengan efectos secundarios sobre los objetos de la memoria no. Las funciones
 integradas (built-in functions) ``keccak256``, ``sha256``, ``ripemd160``, 
 ``ecrecover``, ``addmod`` y ``mulmod`` están permitidas (e incluso, a excepción de 
 ``keccak256``, aunque hagan llamadas a contratos externos).
+=======
+For ``constant`` variables, the value has to be runtime constant and it has to be
+assigned where the variable is declared. A runtime constant expression always evaluates to the same value,
+but that value is not necessarily computed at compile time (e.g. ``sha256("abc")``). Any expression
+that accesses storage, blockchain data (e.g. ``block.timestamp``, ``address(this).balance`` or
+``block.number``) or
+execution data (``msg.value`` or ``gasleft()``) or makes calls to external contracts is disallowed. Expressions
+that might have a side-effect on memory allocation are allowed, but those that
+might have a side-effect on other memory objects are not. The built-in functions
+``keccak256``, ``sha256``, ``ripemd160``, ``ecrecover``, ``addmod`` and ``mulmod``
+are allowed (even though, with the exception of ``keccak256``, they do call external contracts).
+>>>>>>> english/develop
 
 El motivo por el cual se permiten efectos secundarios sobre las asignaciones de memoria,
 es que sea posible construir objetos complejos como, por ejemplo, lookup-tables.

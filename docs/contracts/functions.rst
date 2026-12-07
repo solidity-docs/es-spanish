@@ -15,7 +15,7 @@ that call them, similar to internal library functions.
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.7.1 <0.9.0;
+    pragma solidity >=0.7.1 <0.10.0;
 
     function sum(uint[] memory arr) pure returns (uint s) {
         for (uint i = 0; i < arr.length; i++)
@@ -61,7 +61,7 @@ with two integers, you would use something like the following:
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.16 <0.9.0;
+    pragma solidity >=0.4.16 <0.10.0;
 
     contract Simple {
         uint sum;
@@ -86,7 +86,7 @@ two integers passed as function parameters, then you use something like:
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.16 <0.9.0;
+    pragma solidity >=0.4.16 <0.10.0;
 
     contract Simple {
         function arithmetic(uint a, uint b)
@@ -113,7 +113,7 @@ statement:
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.16 <0.9.0;
+    pragma solidity >=0.4.16 <0.10.0;
 
     contract Simple {
         function arithmetic(uint a, uint b)
@@ -134,9 +134,7 @@ you must provide return values together with the return statement.
 
     - mappings,
     - internal function types,
-    - reference types with location set to ``storage``,
-    - multi-dimensional arrays (applies only to :ref:`ABI coder v1 <abi_coder>`),
-    - structs (applies only to :ref:`ABI coder v1 <abi_coder>`).
+    - reference types with location set to ``storage``.
 
     This restriction does not apply to library functions because of their different :ref:`internal ABI <library-selectors>`.
 
@@ -164,8 +162,7 @@ View Functions
 Functions can be declared ``view`` in which case they promise not to modify the state.
 
 .. note::
-  If the compiler's EVM target is Byzantium or newer (default) the opcode
-  ``STATICCALL`` is used when ``view`` functions are called, which enforces the state
+  The opcode ``STATICCALL`` is used when ``view`` functions are called, which enforces the state
   to stay unmodified as part of the EVM execution. For library ``view`` functions
   ``DELEGATECALL`` is used, because there is no combined ``DELEGATECALL`` and ``STATICCALL``.
   This means library ``view`` functions do not have run-time checks that prevent state
@@ -174,7 +171,7 @@ Functions can be declared ``view`` in which case they promise not to modify the 
 
 The following statements are considered modifying the state:
 
-#. Writing to state variables.
+#. Writing to state variables (storage and transient storage).
 #. :ref:`Emitting events <events>`.
 #. :ref:`Creating other contracts <creating-contracts>`.
 #. Using ``selfdestruct``.
@@ -186,7 +183,7 @@ The following statements are considered modifying the state:
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.5.0 <0.9.0;
+    pragma solidity >=0.5.0 <0.10.0;
 
     contract C {
         function f(uint a, uint b) public view returns (uint) {
@@ -221,12 +218,12 @@ only its inputs and ``msg.data``, but without any knowledge of the current block
 This means that reading from ``immutable`` variables can be a non-pure operation.
 
 .. note::
-  If the compiler's EVM target is Byzantium or newer (default) the opcode ``STATICCALL`` is used,
+  The opcode ``STATICCALL`` is used when ``pure`` functions are called,
   which does not guarantee that the state is not read, but at least that it is not modified.
 
 In addition to the list of state modifying statements explained above, the following are considered reading from the state:
 
-#. Reading from state variables.
+#. Reading from state variables (storage and transient storage).
 #. Accessing ``address(this).balance`` or ``<address>.balance``.
 #. Accessing any of the members of ``block``, ``tx``, ``msg`` (with the exception of ``msg.sig`` and ``msg.data``).
 #. Calling any function not marked ``pure``.
@@ -235,7 +232,7 @@ In addition to the list of state modifying statements explained above, the follo
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.5.0 <0.9.0;
+    pragma solidity >=0.5.0 <0.10.0;
 
     contract C {
         function f(uint a, uint b) public pure returns (uint) {
@@ -267,7 +264,7 @@ This behavior is also in line with the ``STATICCALL`` opcode.
 
 .. note::
   Prior to version 0.4.17 the compiler did not enforce that ``pure`` is not reading the state.
-  It is a compile-time type check, which can be circumvented doing invalid explicit conversions
+  It is a compile-time type check, which can be circumvented by doing invalid explicit conversions
   between contract types, because the compiler can verify that the type of the contract does
   not do state-changing operations, but it cannot check that the contract that will be called
   at runtime is actually of that type.
@@ -311,6 +308,10 @@ will consume more gas than the 2300 gas stipend:
 - Sending Ether
 
 .. warning::
+    ``send()`` and ``transfer()`` are deprecated and scheduled for removal.
+    See the section on :ref:`send <send-address-member>` and :ref:`transfer <balance-transfer-address-members>` for more information.
+
+.. warning::
     When Ether is sent directly to a contract (without a function call, i.e. sender uses ``send`` or ``transfer``)
     but the receiving contract does not define a receive Ether function or a payable fallback function,
     an exception will be thrown, sending back the Ether (this was different
@@ -318,7 +319,6 @@ will consume more gas than the 2300 gas stipend:
     you have to implement a receive Ether function (using payable fallback functions for receiving Ether is
     not recommended, since the fallback is invoked and would not fail for interface confusions
     on the part of the sender).
-
 
 .. warning::
     A contract without a receive Ether function can receive Ether as a
@@ -338,7 +338,7 @@ Below you can see an example of a Sink contract that uses function ``receive``.
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.6.0 <0.9.0;
+    pragma solidity >=0.6.0 <0.10.0;
 
     // This contract keeps all Ether sent to it with no way
     // to get it back.
@@ -400,7 +400,7 @@ operations as long as there is enough gas passed on to it.
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.6.2 <0.9.0;
+    pragma solidity >=0.6.2 <0.10.0;
 
     contract Test {
         uint x;
@@ -440,6 +440,7 @@ operations as long as there is enough gas passed on to it.
 
             // If someone sends Ether to that contract,
             // the transfer will fail, i.e. this returns false here.
+            // This will report a warning (deprecation)
             return testPayable.send(2 ether);
         }
 
@@ -478,7 +479,7 @@ The following example shows overloading of the function
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.16 <0.9.0;
+    pragma solidity >=0.4.16 <0.10.0;
 
     contract A {
         function f(uint value) public pure returns (uint out) {
@@ -497,7 +498,7 @@ externally visible functions differ by their Solidity types but not by their ext
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.16 <0.9.0;
+    pragma solidity >=0.4.16 <0.10.0;
 
     // This will not compile
     contract A {
@@ -531,7 +532,7 @@ candidate, resolution fails.
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.16 <0.9.0;
+    pragma solidity >=0.4.16 <0.10.0;
 
     contract A {
         function f(uint8 val) public pure returns (uint8 out) {

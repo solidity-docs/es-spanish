@@ -107,7 +107,7 @@ en lugar de funciones de biblioteca.
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.13;
+    pragma solidity >=0.8.13 <0.10.0;
 
     struct Data { mapping(uint => bool) flags; }
     // Ahora adjuntamos funciones al tipo.
@@ -163,7 +163,7 @@ En este ejemplo, utilizaremos una biblioteca.
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.13;
+    pragma solidity >=0.8.13 <0.10.0;
 
     library Search {
         function indexOf(uint[] storage self, uint value)
@@ -206,7 +206,7 @@ Otro ejemplo muestra cómo definir un operador personalizado para un tipo defini
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.19;
+    pragma solidity >=0.8.19 <0.10.0;
 
     type UFixed16x2 is uint16;
 

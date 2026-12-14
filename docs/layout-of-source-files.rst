@@ -61,12 +61,13 @@ Es posible especificar reglas más complejas para la versión del compilador, es
   Simplemente indica al compilador que verifique si su versión corresponde a la requerida por el pragma. Si no corresponde, el compilador emite un error.
 
 
-.. index:: ! ABI coder, ! pragma; abicoder, pragma; ABIEncoderV2
+.. index:: ! ABI coder, ! pragma; abicoder
 .. _abi_coder:
 
 ABI Coder Pragma
 ----------------
 
+<<<<<<< HEAD
 Al usar ``pragma abicoder v1`` o ``pragma abicoder v2`` puedes seleccionar entre las dos implementaciones del codificador y decodificador ABI.
 
 El nuevo codificador ABI (v2) es capaz de codificar y decodificar arrays y structs anidadas arbitrariamente. Además de admitir más tipos, implica una validación y comprobaciones de seguridad más amplias, lo que puede dar como resultado mayores costes de gas, pero también una mayor seguridad. Se considera no experimental a partir de Solidity 0.6.0 y está habilitado de forma predeterminada iniciando con Solidity 0.8.0. El antiguo codificador ABI todavía puede ser seleccionado usando ``pragma abicoder v1;``.
@@ -80,6 +81,21 @@ El conjunto de tipos soportados por el nuevo codificador es un superset de aquel
 .. note::
 
   Hasta Solidity 0.7.4 fue posible seleccionar el ABI coder v2 al usar ``pragma experimental ABIEncoderV2``, pero no era posible seleccionar el codificador v1 explícitamente porque estaba por defecto. 
+=======
+The ABI coder pragma selects the implementation of the ABI encoder and decoder.
+ABI coder v2 is the only available implementation and is always enabled,
+which means that ``pragma abicoder v2;`` is accepted but has no effect.
+
+ABI coder v2 is able to encode and decode arbitrarily nested arrays and structs.
+It is considered non-experimental as of Solidity 0.6.0 and has been enabled by default
+since Solidity 0.8.0.
+
+.. note::
+  The old ABI coder (v1) was removed in Solidity 0.9.0 and ``pragma abicoder v1;`` is no longer accepted.
+  Compared to it, ABI coder v2 supports more types and involves more extensive
+  validation and safety checks, which may result in higher gas costs, but also heightened
+  security.
+>>>>>>> english/develop
 
 .. index:: ! pragma; experimental
 .. _experimental_pragma:
@@ -87,6 +103,7 @@ El conjunto de tipos soportados por el nuevo codificador es un superset de aquel
 Pragma Experimental
 -------------------
 
+<<<<<<< HEAD
 El segundo pragma es el pragma experimental. Puede ser usado para habilitar características del compilador o lenguaje que todavía no están activadas por defecto. Los siguientes pragmas experimentales están actualmente soportados:
 
 .. index:: ! pragma; ABIEncoderV2
@@ -106,6 +123,10 @@ Este componente tiene que ser habilitado cuando el compilador de Solidity es con
 
 Si usa ``pragma experimental SMTChecker;``, entonces obtiene :ref:`avisos de seguridad<formal_verification>` adicionales los cuales se obtienen al consultar un SMT solver.
 El componente todavía no soporta todas las características del lenguaje Solidity y probablemente genera muchas advertencias. En caso de que señale características no soportadas, el análisis pudiese no ser enteramente sólido.
+=======
+The second pragma is the experimental pragma. It can be used to enable
+features of the compiler or language that are not yet enabled by default.
+>>>>>>> english/develop
 
 .. index:: source file, ! import, module, source unit
 

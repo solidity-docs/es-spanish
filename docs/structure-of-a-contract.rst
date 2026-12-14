@@ -21,12 +21,19 @@ el cual sirve para proveer un rápido resumen.
 Variables de Estado
 ===============
 
+<<<<<<< HEAD
 Las variables de estado son variables cuyos valores se almacenan permanentemente en el almacenamiento del contrato.
+=======
+State variables are variables whose values are either permanently stored in contract
+storage or, alternatively, temporarily stored in transient storage which is cleaned at
+the end of each transaction.
+See :ref:`data locations <locations>` for more details.
+>>>>>>> english/develop
 
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.0 <0.9.0;
+    pragma solidity >=0.4.0 <0.10.0;
 
     contract SimpleStorage {
         uint storedData; // Variable de estado
@@ -50,7 +57,7 @@ dentro de los contratos, pero tambíen pueden ser definidas fuera de los contrat
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.7.1 <0.9.0;
+    pragma solidity >=0.7.1 <0.10.0;
 
     contract SimpleAuction {
         function bid() public payable { // Función
@@ -79,12 +86,15 @@ Los modificadores de funciones se pueden usar para modificar la semántica de la
 La sobrecarga, es decir, tener el mismo nombre del modificador con diferentes parámetros,
 no es posible.
 
+<<<<<<< HEAD
 Como las funciones, los modificadores se pueden :ref:`anular <modifier-overriding>`.
 
+=======
+>>>>>>> english/develop
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.22 <0.9.0;
+    pragma solidity >=0.4.22 <0.10.0;
 
     contract Purchase {
         address public seller;
@@ -112,7 +122,7 @@ Los eventos son interfaces convenientes con las facilidades de registro de la EV
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.22;
+    pragma solidity >=0.8.22 <0.10.0;
 
     event HighestBidIncreased(address bidder, uint amount); // Event
 
@@ -139,7 +149,7 @@ codificar datos adicionales. Puede usar NatSpec para describir el error al usuar
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity ^0.8.4;
+    pragma solidity >=0.8.4 <0.10.0;
 
     /// Sin suficientes fondos para transferir.  Solicitado `requested`,
     /// pero solo disponible `available`.
@@ -170,7 +180,7 @@ Los structs son tipos personalizados que pueden agrupar varias variables
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.0 <0.9.0;
+    pragma solidity >=0.4.0 <0.10.0;
 
     contract Ballot {
         struct Voter { // Struct
@@ -192,7 +202,7 @@ Los enums pueden ser usados para crear tipos personalizados con un conjunto fini
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.4.0 <0.9.0;
+    pragma solidity >=0.4.0 <0.10.0;
 
     contract Purchase {
         enum State { Created, Locked, Inactive } // Enum

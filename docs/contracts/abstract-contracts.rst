@@ -17,7 +17,7 @@ pero no se proporcionó ninguna implementación (no se proporcionó ninguna impl
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.6.0 <0.9.0;
+    pragma solidity >=0.6.0 <0.10.0;
 
     abstract contract Feline {
         function utterance() public virtual returns (bytes32);
@@ -30,7 +30,7 @@ El uso de un contrato abstracto como clase base se muestra en el siguiente ejemp
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.6.0 <0.9.0;
+    pragma solidity >=0.6.0 <0.10.0;
 
     abstract contract Feline {
         function utterance() public pure virtual returns (bytes32);

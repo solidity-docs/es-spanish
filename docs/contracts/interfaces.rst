@@ -25,7 +25,7 @@ Las interfaces se indican con su propia palabra clave:
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.6.2 <0.9.0;
+    pragma solidity >=0.6.2 <0.10.0;
 
     interface Token {
         enum TokenType { Fungible, NonFungible }
@@ -44,7 +44,7 @@ Aplican las mismas reglas de una herencia normal.
 .. code-block:: solidity
 
     // SPDX-License-Identifier: GPL-3.0
-    pragma solidity >=0.6.2 <0.9.0;
+    pragma solidity >=0.6.2 <0.10.0;
 
     interface ParentA {
         function test() external returns (uint256);
